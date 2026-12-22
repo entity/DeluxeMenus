@@ -337,7 +337,7 @@ public class Menu {
 
             this.options.openHandler().ifPresent(h -> h.onClick(holder));
 
-            Component title = StringUtils.color(holder.setPlaceholdersAndArguments(this.options.title()));
+            Component title = StringUtils.colorWithTags(holder.setPlaceholdersAndArguments(this.options.title()));
 
             Inventory inventory;
 

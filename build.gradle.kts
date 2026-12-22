@@ -48,6 +48,12 @@ dependencies {
     implementation(libs.bstats)
 
     compileOnly("org.jetbrains:annotations:26.1.0")
+
+    testImplementation(libs.paper)
+    testImplementation(libs.papi)
+    testImplementation(platform("org.junit:junit-bom:5.12.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 java {
@@ -60,6 +66,10 @@ java {
 tasks {
     withType<JavaCompile> {
         options.release.set(21)
+    }
+
+    test {
+        useJUnitPlatform()
     }
 
     shadowJar {
